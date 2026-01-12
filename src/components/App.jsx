@@ -1,69 +1,179 @@
 import { useState } from "react";
 import Input from "./Input";
+import Output from "./Output";
 
 export default function App() {
   const [isSubmit, setIsSubmit] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    dateOfBirth: "",
+    companyName: "",
+    positionTitle: "",
+    responsibilities: "",
+    companyStartDate: "",
+    companyEndDate: "",
+    schoolName: "",
+    studyTitle: "",
+    educationStartDate: "",
+    educationEndDate: "",
+  });
 
   function handleSubmit(e) {
     e.preventDefault();
     setIsSubmit((prev) => !prev);
   }
 
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
+
   if (isSubmit) {
     return (
       <form id="cv" onSubmit={handleSubmit}>
-        <h2>Person</h2>
-        <Input label="First Name" title="first-name" />
-        <Input label="Last Name" title="last-name" />
-        <Input type="email" label="E-Mail" title="e-mail" />
-        <Input type="tel" label="Phone Number" title="phone-number" />
-        <Input label="Adress" title="adress" />
-        <Input label="City" title="city" />
-        <Input label="Date of Birth" title="date-of-birth" />
+        <h2>Personal Information</h2>
+        <Output label="First Name" value={formData.firstName} />
+        <Output label="Last Name" value={formData.lastName} />
+        <Output label="E-Mail" value={formData.email} />
+        <Output label="Phone Number" value={formData.phone} />
+        <Output label="Adress" value={formData.address} />
+        <Output label="City" value={formData.city} />
+        <Output label="Date of Birth" value={formData.dateOfBirth} />
         <h2>Work Experience</h2>
-        <Input label="Company Name" title="company-name" />
-        <Input label="Position Title" title="position-title" />
-        <Input
+        <Output label="Company Name" value={formData.companyName} />
+        <Output label="Position Title" value={formData.positionTitle} />
+        <Output
           label="Main responsibilities of your job"
-          title="main-responibilities"
+          value={formData.responsibilities}
         />
-        <Input type="date" label="Start Date" title="start-date-company" />
-        <Input type="date" label="End Date" title="end-date-company" />
+        <Output label="Start Date" value={formData.companyStartDate} />
+        <Output label="End Date" value={formData.companyEndDate} />
         <h2>Education</h2>
-        <Input label="School Name" title="school-name" />
-        <Input label="Title of Study" title="study-title" />
-
-        <Input type="date" label="Start Date" title="start-date-education" />
-        <Input type="date" label="End Date" title="end-date-education" />
-        <button type="submit">Submit</button>
+        <Output label="School Name" value={formData.schoolName} />
+        <Output label="Title of Study" value={formData.studyTitle} />
+        <Output label="Start Date" value={formData.educationStartDate} />
+        <Output label="End Date" value={formData.educationEndDate} />
+        <button type="submit">Edit</button>
       </form>
     );
   }
   return (
     <form id="cv" onSubmit={handleSubmit}>
       <h2>Personal Information</h2>
-      <Input label="First Name" title="first-name" />
-      <Input label="Last Name" title="last-name" />
-      <Input type="email" label="E-Mail" title="e-mail" />
-      <Input type="tel" label="Phone Number" title="phone-number" />
-      <Input label="Adress" title="adress" />
-      <Input label="City" title="city" />
-      <Input label="Date of Birth" title="date-of-birth" />
+      <Input
+        label="First Name"
+        name="firstName"
+        onChange={handleChange}
+        value={formData.firstName}
+      />
+      <Input
+        label="Last Name"
+        name="lastName"
+        onChange={handleChange}
+        value={formData.lastName}
+      />
+      <Input
+        type="email"
+        label="E-Mail"
+        name="email"
+        onChange={handleChange}
+        value={formData.email}
+      />
+      <Input
+        type="tel"
+        label="Phone Number"
+        name="phone"
+        onChange={handleChange}
+        value={formData.phone}
+      />
+      <Input
+        label="Address"
+        name="address"
+        onChange={handleChange}
+        value={formData.address}
+      />
+      <Input
+        label="City"
+        name="city"
+        onChange={handleChange}
+        value={formData.city}
+      />
+      <Input
+        type="date"
+        label="Date of Birth"
+        name="dateOfBirth"
+        onChange={handleChange}
+        value={formData.dateOfBirth}
+      />
       <h2>Work Experience</h2>
-      <Input label="Company Name" title="company-name" />
-      <Input label="Position Title" title="position-title" />
+      <Input
+        label="Company Name"
+        name="companyName"
+        onChange={handleChange}
+        value={formData.companyName}
+      />
+      <Input
+        label="Position Title"
+        name="positionTitle"
+        onChange={handleChange}
+        value={formData.positionTitle}
+      />
       <Input
         label="Main responsibilities of your job"
-        title="main-responibilities"
+        name="responsibilities"
+        onChange={handleChange}
+        value={formData.responsibilities}
       />
-      <Input type="date" label="Start Date" title="start-date-company" />
-      <Input type="date" label="End Date" title="end-date-company" />
+      <Input
+        type="date"
+        label="Start Date"
+        name="companyStartDate"
+        onChange={handleChange}
+        value={formData.companyStartDate}
+      />
+      <Input
+        type="date"
+        label="End Date"
+        name="companyEndDate"
+        onChange={handleChange}
+        value={formData.companyEndDate}
+      />
       <h2>Education</h2>
-      <Input label="School Name" title="school-name" />
-      <Input label="Title of Study" title="study-title" />
+      <Input
+        label="School Name"
+        name="schoolName"
+        onChange={handleChange}
+        value={formData.schoolName}
+      />
+      <Input
+        label="Title of Study"
+        name="studyTitle"
+        onChange={handleChange}
+        value={formData.studyTitle}
+      />
 
-      <Input type="date" label="Start Date" title="start-date-education" />
-      <Input type="date" label="End Date" title="end-date-education" />
+      <Input
+        type="date"
+        label="Start Date"
+        name="educationStartDate"
+        onChange={handleChange}
+        value={formData.educationStartDate}
+      />
+      <Input
+        type="date"
+        label="End Date"
+        name="educationEndDate"
+        onChange={handleChange}
+        value={formData.educationEndDate}
+      />
       <button type="submit">Submit</button>
     </form>
   );

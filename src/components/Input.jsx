@@ -1,16 +1,15 @@
 import { useState } from "react";
 
-export default function Input({ type = "text", label, title }) {
-  const [value, setValue] = useState("");
+export default function Input({ onChange, value, type = "text", label, name }) {
   return (
     <div>
-      <label htmlFor={title}>{label}</label>
+      <label htmlFor={name}>{label}</label>
       <input
-        value={value}
         type={type}
-        name={title}
-        id={title}
-        onChange={(e) => setValue(e.target.value)}
+        name={name}
+        id={name}
+        onChange={onChange}
+        value={value}
       />
     </div>
   );
