@@ -1,0 +1,33 @@
+form > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 1rem;
+  max-width: 50vw;
+}
+
+form > div:nth-child(4) > div:nth-child(3) {
+  grid-column: span 2;
+}
+
+form > div > div {
+  display: flex;
+  gap: 1rem;
+}
+
+form > div > div > input {
+  margin-left: auto;
+}
+
+label,
+h3,
+p {
+  all: unset;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+h3,
+label {
+  font-weight: bold;
+}
